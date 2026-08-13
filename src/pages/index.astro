@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PostBlock from '../components/PostBlock.astro';
+import { getCollection } from 'astro:content';
+
+const allPosts = await getCollection('posts', ({ data }) => !data.draft);
+const posts = allPosts.sort((a, b) => b.data.fecha.valueOf() - a.data.fecha.valueOf());
+---
+
+<Layout title="Mi blog de cursada">
+  <main class="max-w-2xl mx-auto px-6 py-16">
+    <header class="mb-16">
+      <p class="font-display text-xs text-fg-muted mb-3">[LOG: registro de cursada]</p>
+      <h1 class="font-display text-2xl md:text-3xl font-medium mb-4">
+        Proceso de aprendizaje, TP a TP.
+      </h1>
+      <p class="text-fg-muted leading-relaxed max-w-xl">
+        Cada bloque de acá abajo es un trabajo práctico o proyecto de cursada, documentado
+        a medida que avanzo. Las piezas se apilan en el orden real en que las cursé —
+        de la más reciente arriba a la base en POO.
+      </p>
+    </header>
+
+    <div class="flex items-center gap-3 mb-4 text-xs font-display text-fg-muted">
+      <span>más reciente</span>
+      <div class="flex-1 h-px bg-border"></div>
+    </div>
+
+    <div class="flex flex-col">
+      {posts.map((post, i) => <PostBlock post={post} index={i} />)}
+    </div>
+
+    <div class="flex items-center gap-3 mt-4 text-xs font-display text-fg-muted">
+      <div class="flex-1 h-px bg-border"></div>
+      <span>base: POO</span>
+    </div>
+  </main>
+</Layout>

@@ -1,0 +1,57 @@
+---
+import { MATERIA_INFO } from '../content.config';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  index: number;
+}
+
+const { post, index } = Astro.props;
+const info = MATERIA_INFO[post.data.materia];
+
+// offset creciente a medida que el TP es más viejo (más abajo en el timeline)
+const offset = Math.min(index * 14, 84);
+const opacity = Math.max(1 - index * 0.06, 0.55);
+
+const colorClasses: Record<string, string> = {
+  poo: 'border-poo/50 bg-poo-bg',
+  estructuras: 'border-estructuras/50 bg-estructuras-bg',
+  actual: 'border-actual/50 bg-actual-bg',
+};
+
+const textClasses: Record<string, string> = {
+  poo: 'text-poo',
+  estructuras: 'text-estructuras',
+  actual: 'text-actual',
+};
+
+const fechaFormateada = post.data.fecha.toLocaleDateString('es-AR', {
+  year: 'numeric',
+  month: 'short',
+});
+---
+
+<a
+  href={`/posts/${post.id}/`}
+  class={`group relative block border ${colorClasses[post.data.materia]} rounded-lg px-5 py-4 transition-colors hover:border-fg-muted`}
+  style={`margin-left: ${offset}px; margin-right: ${offset}px; margin-top: -1px; opacity: ${opacity};`}
+>
+  {/* taco tipo lego */}
+  <span
+    class={`absolute -top-2 left-6 h-2 w-4 rounded-t-sm border border-b-0 ${colorClasses[post.data.materia]}`}
+    aria-hidden="true"
+  ></span>
+
+  <div class="flex items-center justify-between gap-4">
+    <div class="min-w-0">
+      <p class={`font-display text-xs ${textClasses[post.data.materia]} mb-1`}>
+        {info.label} · {fechaFormateada}
+      </p>
+      <h3 class="font-medium text-fg truncate">{post.data.title}</h3>
+    </div>
+    <span class="shrink-0 font-display text-xs text-fg-muted whitespace-nowrap">
+      {post.data.status}
+    </span>
+  </div>
+</a>

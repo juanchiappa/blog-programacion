@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* paleta definida para el blog: fondo oscuro azulado, no negro puro */
+  --color-bg: #0d1117;
+  --color-surface: #161b22;
+  --color-surface-2: #1c232c;
+  --color-fg: #e6edf3;
+  --color-fg-muted: #7d8590;
+  --color-border: #30363d;
+
+  /* acentos por materia */
+  --color-poo: #d97757;
+  --color-poo-bg: #2a1810;
+  --color-estructuras: #1d9e75;
+  --color-estructuras-bg: #0f2119;
+  --color-actual: #4fa8e0;
+  --color-actual-bg: #10202e;
+
+  --font-display: 'JetBrains Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+}
